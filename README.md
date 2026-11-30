@@ -1,16 +1,24 @@
-## Hi there 👋
+# DevFoundy
 
-<!--
-**DevFoundy/DevFoundy** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+The official DevFoundy website — projects, development journal, educational resources and courses.
 
-Here are some ideas to get you started:
+## Website
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+[Visit DevFoundy](https://devfoundy.github.io/DevFoundy/)
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Main landing page |
+| `projects.html` | Project showcase |
+| `journal.html` and `blog/` | Development journal and articles |
+| `resources.html` and `resources/` | Learning resources |
+| `course/` | Course materials |
+| `assets/` | Shared images and other static assets |
+
+## Local preview
+
+This is a static website; no package installation or build is needed. Clone the repository, then run `python3 -m http.server 8000` from its root and open `http://localhost:8000`.
+
+See [the website maintenance guide](WEBSITE.md) for publishing and verification steps.
