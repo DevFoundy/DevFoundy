@@ -62,19 +62,45 @@
 }
 .band-inner i { color: #ffb482; font: 400 1.13rem/1 var(--studio-display); }
 .selected-work { padding-block: var(--section-gap); }
-/* Studio reel: the promo film, framed like the hero print. */
-.studio-reel { padding-top: var(--section-gap); }
-.studio-reel .work-head .studio-label { color: var(--tone-657068); }
-.reel-frame { margin: 0; }
-.reel-frame video {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  background: #1a191e; border: 1px solid #302c32; border-radius: 4px;
+/* Flagship project: StageWrite Studio, set like the cover of a product catalogue, with its trailer below. */
+.flagship { padding-top: var(--section-gap); }
+.flagship .work-head .studio-label { color: var(--tone-657068); }
+.flagship-intro {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  border-top: 1px solid var(--studio-ink); padding-top: clamp(1.3rem, 2.4vw, 2.2rem);
+  margin-bottom: clamp(1.6rem, 3.2vw, 3rem);
 }
-.reel-frame figcaption {
-  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .85rem;
-  font: 600 var(--label)/1.4 var(--studio-mono); text-transform: uppercase; letter-spacing: .08em;
-  color: var(--tone-657068);
+.flagship-kicker {
+  display: flex; align-items: center; gap: .7rem; margin: 0 0 clamp(.6rem, 1.4vw, 1.1rem);
+  font: 600 var(--label)/1.4 var(--studio-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--studio-orange);
 }
+.flagship-kicker::before { content: ""; width: 1.9rem; height: 2px; background: currentColor; }
+.flagship-product {
+  margin: 0; color: var(--studio-ink); white-space: nowrap;
+  font: 720 clamp(2.5rem, 5.7vw, 6.4rem)/.9 var(--studio-display); letter-spacing: -.08em;
+}
+.flagship-product em {
+  font: italic 500 1.06em/.9 var(--studio-serif); color: var(--studio-orange); letter-spacing: -.055em; padding-right: .06em;
+}
+.flagship-copy { max-width: 31rem; padding-bottom: .35rem; }
+.flagship-copy p { margin: 0 0 .85rem; color: var(--tone-657068); font-size: 1rem; line-height: 1.58; }
+.flagship-copy .flagship-lede {
+  color: var(--studio-ink); font: 650 clamp(1.22rem, 1.8vw, 1.55rem)/1.22 var(--studio-display); letter-spacing: -.035em;
+}
+.flagship-cta { margin-top: .65rem; }
+.flagship-film { margin: 0; }
+.flagship-film .trailer-frame { border-color: #302c32; }
+.flagship-film figcaption { margin-top: .85rem; font-size: var(--label); }
+@media (max-width: 920px) {
+  .flagship-intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .flagship-copy { max-width: 36rem; }
+}
+@media (max-width: 760px) {
+  /* the film's own caption sits bottom centre on small posters, so the play label moves to the top */
+  .flagship-film .trailer-label { top: .8rem; bottom: auto; }
+}
+@media (max-width: 400px) { .flagship-product { white-space: normal; } }
 .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.15rem,2vw,2rem); }
 .studio-home :is(.work-head, .index-section) > h2 {
   font: 700 clamp(2.5rem,5vw,5.15rem)/.99 var(--studio-display);
