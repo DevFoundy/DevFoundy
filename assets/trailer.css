@@ -24,7 +24,7 @@
 }
 .trailer figcaption {
   display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; margin-top: .6rem;
-  font: 600 .68rem/1.4 var(--studio-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--tone-657068);
+  font: 600 .72rem/1.4 var(--studio-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--tone-657068);
 }
 .trailer figcaption a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
