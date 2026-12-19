@@ -1,50 +1,5 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const accordions = [];
-
-  document.querySelectorAll('.faq details').forEach(details => {
-    const summary = details.querySelector('summary');
-    let animation;
-    let expanded = details.open;
-
-    const finish = () => {
-      animation?.cancel();
-      animation = null;
-      details.open = expanded;
-      details.style.removeProperty('height');
-      details.style.removeProperty('overflow');
-      details.classList.remove('is-closing');
-    };
-    accordions.push(finish);
-
-    summary.addEventListener('click', event => {
-      event.preventDefault();
-      const startHeight = details.getBoundingClientRect().height;
-      expanded = !expanded;
-      animation?.cancel();
-      animation = null;
-      if (reducedMotion.matches) {
-        finish();
-        return;
-      }
-
-      // Measure each natural state so wrapped answers and resized screens fit.
-      details.style.removeProperty('height');
-      details.open = false;
-      const closedHeight = details.getBoundingClientRect().height;
-      details.open = true;
-      const openHeight = details.getBoundingClientRect().height;
-      details.classList.toggle('is-closing', !expanded);
-      details.style.height = `${startHeight}px`;
-      details.style.overflow = 'hidden';
-      animation = details.animate(
-        { height: [`${startHeight}px`, `${expanded ? openHeight : closedHeight}px`] },
-        { duration: 360, easing: 'cubic-bezier(.22,.7,.25,1)', fill: 'forwards' }
-      );
-      animation.onfinish = finish;
-    });
-  });
-
   const canTilt = matchMedia('(hover: hover) and (pointer: fine)');
   const cards = document.querySelectorAll(
     '.offer-card, .experience-intro, .experience-item, .current-project, .project-card, .concept-card, .focus-panel'
@@ -89,7 +44,6 @@
   canTilt.addEventListener('change', resetCards);
   reducedMotion.addEventListener('change', () => {
     resetCards();
-    accordions.forEach(finish => finish());
   });
 
   const showcase = document.querySelector('[data-project-showcase]');

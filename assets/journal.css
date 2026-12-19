@@ -28,9 +28,9 @@ body .journal-tools:has(.journal-reset[hidden]) {
 .journal-field input, .journal-field select {
   min-height: 48px;
   border: 1px solid var(--studio-rule);
-  border-radius: 3px;
+  border-radius: var(--studio-radius);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
   background: var(--studio-paper);
   color: var(--studio-ink);
 }
@@ -42,7 +42,7 @@ body .journal-tools:has(.journal-reset[hidden]) {
   background-position: right 1rem center;
   background-size: 1rem;
 }
-.journal-reset { border-radius: 3px; font-size: .875rem; }
+.journal-reset { border-radius: var(--studio-radius); font-size: .875rem; }
 .journal-results { font-size: .875rem; }
 @media(max-width:680px) {
   body .journal-tools, body .journal-tools:has(.journal-reset[hidden]) { grid-template-columns: minmax(0,1fr); }
